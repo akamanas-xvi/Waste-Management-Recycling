@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RecycleBuddy - Smart Recycling in Nashik</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .hero-bg {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url('https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?q=80&w=1920&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+        }
+        .stat-counter {
+            transition: all 0.5s ease-in-out;
+        }
+        /* Simple transition for FAQ accordion */
+        details > summary {
+            list-style: none;
+        }
+        details > summary::-webkit-details-marker {
+            display: none;
+        }
+        /* Custom scrollbar for dark theme */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #111827; /* bg-gray-900 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #374151; /* bg-gray-700 */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4b5563; /* bg-gray-600 */
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200">
+
+    <!-- Header -->
+    <header class="bg-gray-800 shadow-lg sticky top-0 z-50">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#" class="text-2xl font-bold text-green-500">
+                RecycleBuddy
+            </a>
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#how-it-works" class="text-gray-300 hover:text-green-500">How It Works</a>
+                <a href="#services" class="text-gray-300 hover:text-green-500">Services</a>
+                <a href="#recyclopedia" class="text-gray-300 hover:text-green-500">Recyclopedia</a>
+                <a href="#faq" class="text-gray-300 hover:text-green-500">FAQs</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                 <a href="#pickup" class="bg-green-600 text-white px-4 py-2 rounded-full hover:bg-green-700 transition duration-300">Schedule Pickup</a>
+                 <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-gray-400 hover:bg-gray-700 focus:outline-none" aria-label="Open menu" aria-expanded="false">
+                     <svg id="menu-open-icon" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                     <svg id="menu-close-icon" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                 </button>
+            </div>
+        </nav>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="md:hidden hidden bg-gray-800 border-t border-gray-700">
+            <a href="#how-it-works" class="mobile-nav-link block py-2 px-6 text-sm text-gray-300 hover:bg-gray-700">How It Works</a>
+            <a href="#services" class="mobile-nav-link block py-2 px-6 text-sm text-gray-300 hover:bg-gray-700">Services</a>
+            <a href="#recyclopedia" class="mobile-nav-link block py-2 px-6 text-sm text-gray-300 hover:bg-gray-700">Recyclopedia</a>
+            <a href="#faq" class="mobile-nav-link block py-2 px-6 text-sm text-gray-300 hover:bg-gray-700">FAQs</a>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+
+        <!-- Hero Section -->
+        <section class="hero-bg text-white py-20 md:py-32">
+            <div class="container mx-auto px-6 text-center">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 leading-tight">Your Smart Partner in Recycling</h1>
+                <p class="text-lg md:text-xl mb-8 text-gray-300">Making Nashik Cleaner, Together.</p>
+                <div class="max-w-2xl mx-auto">
+                    <div class="relative">
+                        <input type="text" placeholder="What do you want to recycle? (e.g., old phone, milk packet)" class="w-full py-4 px-6 rounded-full text-white bg-gray-800 bg-opacity-70 border border-gray-600 focus:outline-none focus:ring-4 focus:ring-green-500 focus:border-green-500">
+                        <button id="hero-search-button" class="absolute right-2 top-1/2 -translate-y-1/2 bg-green-600 text-white px-6 py-3 rounded-full hover:bg-green-700 transition duration-300">Search</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works" class="py-16 bg-gray-900">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-3xl font-bold mb-2">Recycling in 3 Simple Steps</h2>
+                <p class="text-gray-400 mb-12">Join the movement for a cleaner Nashik.</p>
+                <div class="grid md:grid-cols-3 gap-12">
+                    <!-- Step 1 -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-gray-800 p-6 rounded-full mb-4">
+                             <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">1. Segregate Your Waste</h3>
+                        <p class="text-gray-400">Separate paper, plastic, glass, and e-waste. Use our Recyclopedia if you're unsure!</p>
+                    </div>
+                    <!-- Step 2 -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-gray-800 p-6 rounded-full mb-4">
+                            <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">2. Schedule a Free Pickup</h3>
+                        <p class="text-gray-400">Choose a convenient time, and our Green Rider will collect the items from your doorstep.</p>
+                    </div>
+                    <!-- Step 3 -->
+                    <div class="flex flex-col items-center">
+                        <div class="bg-gray-800 p-6 rounded-full mb-4">
+                            <svg class="w-12 h-12 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v.01M12 6v-1m0-1V4m0 2.01M12 18v-2m0-2v-2m0-2v-2m0-2V8m0 0c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1"></path></svg>
+                        </div>
+                        <h3 class="text-xl font-semibold mb-2 text-white">3. Get Rewarded</h3>
+                        <p class="text-gray-400">Earn Green Credits for your recyclables and redeem them for exciting offers with local partners.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Impact Counter Section -->
+        <section class="bg-green-600 text-white py-16">
+            <div class="container mx-auto px-6">
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-8 text-center">
+                    <div>
+                        <p class="text-4xl md:text-5xl font-bold stat-counter" data-target="25000">0</p>
+                        <p class="text-lg text-green-200 mt-2">KGs of Waste Diverted</p>
+                    </div>
+                    <div>
+                        <p class="text-4xl md:text-5xl font-bold stat-counter" data-target="300000">0</p>
+                        <p class="text-lg text-green-200 mt-2">Litres of Water Saved</p>
+                    </div>
+                    <div>
+                        <p class="text-4xl md:text-5xl font-bold stat-counter" data-target="450">0</p>
+                        <p class="text-lg text-green-200 mt-2">Trees Saved</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-16 bg-gray-800">
+            <div class="container mx-auto px-6">
+                <h2 class="text-3xl font-bold text-center mb-12 text-white">What We Offer</h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                    <div class="bg-gray-900 p-6 rounded-lg shadow-lg hover:shadow-green-500/20 hover:-translate-y-2 transition-all duration-300">
+                        <img src="https://images.unsplash.com/photo-1593113598332-cd288d649433?q=80&w=800&auto=format&fit=crop" alt="Doorstep Pickup Service" class="rounded-md mb-4 w-full h-40 object-cover">
+                        <h3 class="text-xl font-semibold mb-2 text-white">Doorstep Pickup</h3>
+                        <p class="text-gray-400">Convenient and reliable collection of all your segregated dry waste right from your home.</p>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded-lg shadow-lg hover:shadow-green-500/20 hover:-translate-y-2 transition-all duration-300">
+                        <img src="https://cleanmanagement.com/wp-content/uploads/2024/05/AdobeStock_500968458.jpeg" alt="A collection of discarded electronic waste like phones and chargers" class="rounded-md mb-4 w-full h-40 object-cover">
+                        <h3 class="text-xl font-semibold mb-2 text-white">E-Waste Disposal</h3>
+                        <p class="text-gray-400">Safe and certified disposal for your old electronics, batteries, and other hazardous items.</p>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded-lg shadow-lg hover:shadow-green-500/20 hover:-translate-y-2 transition-all duration-300">
+                         <img src="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=800&auto=format&fit=crop" alt="Business Waste Solutions" class="rounded-md mb-4 w-full h-40 object-cover">
+                        <h3 class="text-xl font-semibold mb-2 text-white">Business Solutions</h3>
+                        <p class="text-gray-400">Custom waste management plans, audits, and EPR compliance for offices and societies.</p>
+                    </div>
+                    <div class="bg-gray-900 p-6 rounded-lg shadow-lg hover:shadow-green-500/20 hover:-translate-y-2 transition-all duration-300">
+                        <img src="https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?q=80&w=800&auto=format&fit=crop" alt="Community Awareness Programs" class="rounded-md mb-4 w-full h-40 object-cover">
+                        <h3 class="text-xl font-semibold mb-2 text-white">Awareness Programs</h3>
+                        <p class="text-gray-400">We conduct workshops and training for societies and schools to promote sustainability.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Schedule Pickup Form -->
+        <section id="pickup" class="py-16 bg-gray-900">
+            <div class="container mx-auto px-6 lg:w-3/5">
+                <h2 class="text-3xl font-bold text-center mb-12 text-white">Ready to Recycle? Schedule a Pickup!</h2>
+                <div class="bg-gray-800 rounded-lg p-8 shadow-lg">
+                    <form id="pickup-form">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div>
+                                <label for="name" class="block text-sm font-medium text-gray-400">Full Name</label>
+                                <input type="text" id="name" name="name" required class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md shadow-sm text-white focus:outline-none focus:ring-green-500 focus:border-green-500">
+                            </div>
+                             <div>
+                                <label for="phone" class="block text-sm font-medium text-gray-400">Mobile Number</label>
+                                <input type="tel" id="phone" name="phone" required class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md shadow-sm text-white focus:outline-none focus:ring-green-500 focus:border-green-500">
+                            </div>
+                        </div>
+                        <div class="mt-6">
+                            <label for="address" class="block text-sm font-medium text-gray-400">Full Address (Nashik)</label>
+                            <textarea id="address" name="address" rows="3" required class="mt-1 block w-full px-3 py-2 bg-gray-700 border border-gray-600 rounded-md shadow-sm text-white focus:outline-none focus:ring-green-500 focus:border-green-500"></textarea>
+                        </div>
+                        <div class="mt-6">
+                            <label class="block text-sm font-medium text-gray-400">Type of Waste (Select all that apply)</label>
+                            <div class="mt-2 grid grid-cols-2 sm:grid-cols-4 gap-4 text-gray-300">
+                               <label class="flex items-center"><input type="checkbox" class="h-4 w-4 text-green-600 bg-gray-600 border-gray-500 rounded focus:ring-green-500 mr-2">Paper</label>
+                               <label class="flex items-center"><input type="checkbox" class="h-4 w-4 text-green-600 bg-gray-600 border-gray-500 rounded focus:ring-green-500 mr-2">Plastic</label>
+                               <label class="flex items-center"><input type="checkbox" class="h-4 w-4 text-green-600 bg-gray-600 border-gray-500 rounded focus:ring-green-500 mr-2">Glass</label>
+                               <label class="flex items-center"><input type="checkbox" class="h-4 w-4 text-green-600 bg-gray-600 border-gray-500 rounded focus:ring-green-500 mr-2">E-Waste</label>
+                            </div>
+                        </div>
+                        <div class="mt-8 text-center">
+                            <button type="submit" class="w-full md:w-auto bg-green-600 text-white px-8 py-3 rounded-full hover:bg-green-700 transition duration-300 font-semibold text-lg">Confirm Pickup</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recyclopedia Teaser Section -->
+        <section id="recyclopedia" class="py-16 bg-gray-800">
+            <div class="container mx-auto px-6 lg:w-4/5">
+                 <h2 class="text-3xl font-bold text-center mb-12 text-white">Recycling Confusion? Solved.</h2>
+                 <div class="bg-gray-900 rounded-lg p-8 shadow-lg">
+                     <div class="space-y-6">
+                        <div class="flex flex-col sm:flex-row items-center justify-between p-4 bg-gray-800 rounded-lg">
+                            <h4 class="font-semibold text-lg text-white">Pizza Box</h4>
+                            <div class="flex items-center mt-2 sm:mt-0 text-center sm:text-right">
+                                <span class="text-orange-400 font-semibold mr-2">It's Complicated:</span>
+                                <p class="text-gray-400 text-sm">Clean top part is recyclable, greasy bottom is not.</p>
+                            </div>
+                        </div>
+                         <div class="flex flex-col sm:flex-row items-center justify-between p-4 bg-gray-800 rounded-lg">
+                            <h4 class="font-semibold text-lg text-white">Chip Packet</h4>
+                            <div class="flex items-center mt-2 sm:mt-0 text-center sm:text-right">
+                                <span class="text-green-500 font-semibold mr-2">Yes, with us!:</span>
+                                <p class="text-gray-400 text-sm">We send Multi-Layered Plastic to special facilities.</p>
+                            </div>
+                        </div>
+                        <div class="flex flex-col sm:flex-row items-center justify-between p-4 bg-gray-800 rounded-lg">
+                            <h4 class="font-semibold text-lg text-white">CFL Bulb</h4>
+                            <div class="flex items-center mt-2 sm:mt-0 text-center sm:text-right">
+                                <span class="text-red-500 font-semibold mr-2">Hazardous Waste:</span>
+                                <p class="text-gray-400 text-sm">Schedule a separate E-waste pickup for safe disposal.</p>
+                            </div>
+                        </div>
+                     </div>
+                     <div class="text-center mt-8">
+                        <a href="#" class="text-green-500 font-semibold hover:underline">Explore the Full Recyclopedia &rarr;</a>
+                     </div>
+                 </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="py-16 bg-gray-900">
+            <div class="container mx-auto px-6 lg:w-3/5">
+                <h2 class="text-3xl font-bold text-center mb-12 text-white">Frequently Asked Questions</h2>
+                <div class="space-y-4">
+                    <details class="p-4 bg-gray-800 border border-gray-700 rounded-lg" open>
+                        <summary class="font-semibold text-white cursor-pointer flex justify-between items-center">
+                            Is the pickup service really free?
+                            <svg class="w-5 h-5 transform transition-transform duration-300 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <p class="mt-3 text-gray-400">
+                            Absolutely! Our standard pickup service for segregated dry waste is completely free of charge. You also earn Green Credits for valuable materials.
+                        </p>
+                    </details>
+                    <details class="p-4 bg-gray-800 border border-gray-700 rounded-lg">
+                        <summary class="font-semibold text-white cursor-pointer flex justify-between items-center">
+                            What happens to the waste you collect?
+                            <svg class="w-5 h-5 transform transition-transform duration-300 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <p class="mt-3 text-gray-400">
+                            We have a robust network of certified recycling partners. All collected materials are sorted at our facility and sent to authorized recyclers who convert them into new products, ensuring nothing ends up in a landfill.
+                        </p>
+                    </details>
+                    <details class="p-4 bg-gray-800 border border-gray-700 rounded-lg">
+                        <summary class="font-semibold text-white cursor-pointer flex justify-between items-center">
+                           Which areas in Nashik do you serve?
+                           <svg class="w-5 h-5 transform transition-transform duration-300 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </summary>
+                        <p class="mt-3 text-gray-400">
+                           We are constantly expanding! Currently, we serve all major areas within the Nashik Municipal Corporation limits, including Gangapur Road, Indira Nagar, College Road, and Nashik Road. Enter your pincode in the app to confirm serviceability.
+                        </p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- App CTA Section -->
+        <section id="app-cta" class="bg-gray-800 text-white">
+            <div class="container mx-auto px-6 py-16 flex flex-col md:flex-row items-center justify-between">
+                <div class="md:w-1/2 text-center md:text-left mb-8 md:mb-0">
+                    <h2 class="text-3xl font-bold mb-4">Get the Best Experience</h2>
+                    <p class="text-gray-300 mb-6">Schedule pickups, track your impact, and redeem rewards easily with the RecycleBuddy app.</p>
+                    <div class="flex justify-center md:justify-start space-x-4">
+                        <a href="#" class="inline-block"><img src="https://placehold.co/180x60/4A5568/FFFFFF?text=App+Store" alt="Download on the App Store" class="h-12 rounded"></a>
+                        <a href="#" class="inline-block"><img src="https://placehold.co/180x60/4A5568/FFFFFF?text=Google+Play" alt="Get it on Google Play" class="h-12 rounded"></a>
+                    </div>
+                </div>
+                 <div class="md:w-1/2 flex justify-center">
+                    <img src="https://placehold.co/250x450/1F2937/FFFFFF?text=RecycleBuddy+App" alt="RecycleBuddy App Screenshot" class="rounded-lg shadow-2xl w-48">
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white">
+        <div class="container mx-auto px-6 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div class="col-span-1 md:col-span-2">
+                    <h3 class="text-xl font-bold mb-4 text-green-500">RecycleBuddy</h3>
+                    <p class="text-gray-400">Our mission is to make recycling simple, transparent, and rewarding for every household and business in Nashik. Let's create a sustainable future, together.</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Quick Links</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#how-it-works" class="text-gray-400 hover:text-white">How It Works</a></li>
+                        <li><a href="#services" class="text-gray-400 hover:text-white">Services</a></li>
+                        <li><a href="#recyclopedia" class="text-gray-400 hover:text-white">Recyclopedia</a></li>
+                        <li><a href="#faq" class="text-gray-400 hover:text-white">FAQs</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-semibold mb-4">Contact</h4>
+                     <ul class="space-y-2 text-gray-400">
+                        <li>Nashik, Maharashtra</li>
+                        <li>contact@recyclebuddy.in</li>
+                        <li>+91 12345 67890</li>
+                    </ul>
+                    <div class="flex space-x-2 mt-4">
+                        <a href="#" class="text-gray-400 hover:text-white hover:bg-blue-600 rounded-full p-2 transition-all duration-300 transform hover:scale-110" aria-label="RecycleBuddy on Facebook">
+                           <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" clip-rule="evenodd" /></svg>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white rounded-full p-2 transition-all duration-300 transform hover:scale-110 group" aria-label="RecycleBuddy on Instagram">
+                            <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <defs>
+                                    <radialGradient id="insta-gradient" cx="0.3" cy="1" r="1.2">
+                                        <stop offset="0%" stop-color="#FCDF8F" />
+                                        <stop offset="20%" stop-color="#FAD26D" />
+                                        <stop offset="45%" stop-color="#F58529" />
+                                        <stop offset="60%" stop-color="#DD2A7B" />
+                                        <stop offset="90%" stop-color="#8134AF" />
+                                        <stop offset="100%" stop-color="#515BD4" />
+                                    </radialGradient>
+                                </defs>
+                                <path class="group-hover:fill-[url(#insta-gradient)]" d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.85s-.011 3.585-.069 4.85c-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07s-3.585-.012-4.85-.07c-3.252-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.85s.012-3.584.07-4.85c.149-3.227 1.664-4.771 4.919-4.919C8.415 2.175 8.796 2.163 12 2.163zm0 1.802C9.042 3.965 8.71 3.977 7.165 4.04c-2.5.115-3.479.43-4.148 1.1C2.345 5.808 2.032 6.787 1.917 9.287c-.065 1.545-.077 1.877-.077 4.713s.012 3.168.077 4.713c.115 2.5 1.1 3.479 1.769 4.148.669.668 1.648.983 4.148 1.1 1.545.065 1.877.077 4.713.077s3.168-.012 4.713-.077c2.5-.115 3.479-1.1 4.148-1.769.668-.669.983-1.648 1.1-4.148.065-1.545.077-1.877.077-4.713s-.012-3.168-.077-4.713c-.115-2.5-1.1-3.479-1.769-4.148-.669-.668-1.648-.983-4.148-1.1C15.29 3.977 14.958 3.965 12 3.965zM12 9.25c-1.518 0-2.75 1.232-2.75 2.75s1.232 2.75 2.75 2.75 2.75-1.232 2.75-2.75-1.232-2.75-2.75-2.75zm0 4.5c-.966 0-1.75-.784-1.75-1.75s.784-1.75 1.75-1.75 1.75.784 1.75 1.75-.784 1.75-1.75 1.75zM16.802 7.198c-.552 0-1 .448-1 1s.448 1 1 1 1-.448 1-1-.448-1-1-1z"></path>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-800 mt-8 py-6 text-center text-gray-500">
+                <p>&copy; 2025 RecycleBuddy. All Rights Reserved. Built for a Greener Nashik.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center hidden z-50">
+        <div class="bg-gray-800 p-8 rounded-lg shadow-2xl text-center max-w-sm mx-auto border border-gray-700">
+            <div class="mx-auto flex items-center justify-center h-12 w-12 rounded-full bg-green-900 mb-4">
+                <svg class="h-6 w-6 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path></svg>
+            </div>
+            <h3 class="text-lg font-medium text-white">Pickup Scheduled!</h3>
+            <p id="modal-message" class="mt-2 text-sm text-gray-400">Thank you! Our Green Rider will contact you shortly to confirm the details. Your request ID is #RB12345.</p>
+            <button id="close-modal-button" class="mt-6 w-full bg-green-600 text-white py-2 rounded-md hover:bg-green-700">Done</button>
+        </div>
+    </div>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuOpenIcon = document.getElementById('menu-open-icon');
+            const menuCloseIcon = document.getElementById('menu-close-icon');
+            const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+            const heroSearchButton = document.getElementById('hero-search-button');
+
+            // --- Mobile Menu Logic ---
+            const toggleMenu = () => {
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                mobileMenu.classList.toggle('hidden');
+                menuOpenIcon.classList.toggle('hidden', !isOpen);
+                menuCloseIcon.classList.toggle('hidden', isOpen);
+                mobileMenuButton.setAttribute('aria-expanded', !isOpen);
+            };
+
+            mobileMenuButton.addEventListener('click', toggleMenu);
+
+            // Close mobile menu when a link is clicked
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMenu();
+                    }
+                });
+            });
+            
+            // --- Hero Search Button Logic ---
+            heroSearchButton.addEventListener('click', () => {
+                document.getElementById('recyclopedia').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            // --- Intersection Observer for Counter Animation ---
+            const counters = document.querySelectorAll('.stat-counter');
+            const speed = 200; 
+
+            const observer = new IntersectionObserver(entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const counter = entry.target;
+                        const animate = () => {
+                            const target = +counter.getAttribute('data-target');
+                            const count = +counter.innerText.replace(/,/g, '');
+                            const inc = Math.ceil(target / speed);
+
+                            if (count < target) {
+                                counter.innerText = (count + inc).toLocaleString('en-IN');
+                                setTimeout(animate, 15);
+                            } else {
+                                counter.innerText = target.toLocaleString('en-IN');
+                            }
+                        };
+                        animate();
+                        observer.unobserve(counter);
+                    }
+                });
+            }, { threshold: 0.5 });
+
+            counters.forEach(counter => {
+                observer.observe(counter);
+            });
+
+            // --- Pickup Form Submission & Modal Logic ---
+            const pickupForm = document.getElementById('pickup-form');
+            const successModal = document.getElementById('success-modal');
+            const closeModalButton = document.getElementById('close-modal-button');
+            const modalMessage = document.getElementById('modal-message');
+
+            pickupForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                // Generate a random request ID for a more dynamic feel
+                const requestId = `RB${Math.floor(10000 + Math.random() * 90000)}`;
+                modalMessage.textContent = `Thank you! Our Green Rider will contact you shortly to confirm the details. Your request ID is #${requestId}.`;
+                successModal.classList.remove('hidden');
+            });
+
+            closeModalButton.addEventListener('click', () => {
+                successModal.classList.add('hidden');
+                pickupForm.reset();
+            });
+            
+            // --- Accordion Icon Rotation Logic ---
+            const detailsElements = document.querySelectorAll('details');
+            detailsElements.forEach(details => {
+                details.addEventListener('toggle', event => {
+                    const summary = details.querySelector('summary');
+                    const icon = summary.querySelector('svg');
+                    if (details.open) {
+                        icon.style.transform = 'rotate(180deg)';
+                    } else {
+                        icon.style.transform = 'rotate(0deg)';
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
+
+
